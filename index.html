@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Sequence Factory Challenge</title>
+
+  <style>
+    :root {
+      --navy:#0f2d44;
+      --blue:#2f80a8;
+      --light-blue:#f0f7fb;
+      --green:#3ca65c;
+      --light-green:#eefaf1;
+      --yellow:#f2b705;
+      --light-yellow:#fff8e6;
+      --purple:#9c64a6;
+      --light-purple:#f3e5f5;
+      --gray:#f6f9fb;
+      --border:#d6e6ef;
+      --text:#1f2933;
+      --red:#b42318;
+      --light-red:#fff0f0;
+    }
+
+    * {
+      box-sizing:border-box;
+    }
+
+    body {
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:linear-gradient(135deg, #f0f7fb, #eefaf1);
+      color:var(--text);
+      line-height:1.5;
+    }
+
+    .page {
+      max-width:1000px;
+      margin:0 auto;
+      padding:20px;
+    }
+
+    .header {
+      background:var(--navy);
+      color:white;
+      padding:28px;
+      border-radius:16px;
+      text-align:center;
+      box-shadow:0 8px 20px rgba(15,45,68,0.18);
+    }
+
+    .header h1 {
+      margin:0;
+      font-size:34px;
+    }
+
+    .header p {
+      margin:8px 0 0;
+      font-size:18px;
+    }
+
+    .card {
+      background:white;
+      border:1px solid var(--border);
+      border-left:8px solid var(--blue);
+      padding:18px;
+      border-radius:14px;
+      margin-top:18px;
+      box-shadow:0 6px 16px rgba(15,45,68,0.08);
+    }
+
+    .yellow {
+      background:var(--light-yellow);
+      border-left-color:var(--yellow);
+    }
+
+    .green {
+      background:var(--light-green);
+      border-left-color:var(--green);
+    }
+
+    .purple {
+      background:var(--light-purple);
+      border-left-color:var(--purple);
+    }
+
+    h2, h3 {
+      color:var(--navy);
+    }
+
+    button {
+      background:var(--navy);
+      color:white;
+      border:none;
+      padding:12px 18px;
+      border-radius:10px;
+      font-weight:bold;
+      cursor:pointer;
+      margin-top:10px;
+      font-size:15px;
+    }
+
+    button:hover {
+      opacity:0.9;
+      transform:translateY(-1px);
+    }
+
+    input, select {
+      width:100%;
+      padding:10px;
+      margin-top:8px;
+      border:1px solid var(--border);
+      border-radius:8px;
+      font-size:16px;
+    }
+
+    .hidden {
+      display:none;
+    }
+
+    .factory-line {
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .machine {
+      flex:1 1 150px;
+      background:var(--gray);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:12px;
+      text-align:center;
+      font-weight:bold;
+    }
+
+    .machine.done {
+      background:var(--light-green);
+      border-color:var(--green);
+    }
+
+    .station-label {
+      display:inline-block;
+      background:var(--navy);
+      color:white;
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:bold;
+      margin-bottom:8px;
+    }
+
+    .problem-box {
+      background:white;
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:14px;
+      margin:12px 0;
+    }
+
+    .sequence {
+      font-size:22px;
+      font-weight:bold;
+      color:var(--navy);
+      background:var(--light-blue);
+      border:1px solid var(--border);
+      padding:14px;
+      border-radius:10px;
+      text-align:center;
+      margin:12px 0;
+    }
+
+    table {
+      border-collapse:collapse;
+      margin-top:10px;
+      width:100%;
+      max-width:450px;
+    }
+
+    th {
+      background:var(--navy);
+      color:white;
+    }
+
+    th, td {
+      border:1px solid var(--border);
+      padding:8px;
+      text-align:center;
+    }
+
+    .feedback {
+      display:none;
+      padding:12px;
+      border-radius:10px;
+      margin-top:12px;
+      font-weight:bold;
+    }
+
+    .feedback.good {
+      display:block;
+      background:var(--light-green);
+      border-left:8px solid var(--green);
+    }
+
+    .feedback.bad {
+      display:block;
+      background:var(--light-red);
+      border-left:8px solid var(--red);
+      color:var(--red);
+    }
+
+    .code {
+      font-size:26px;
+      font-weight:bold;
+      background:white;
+      border:2px dashed var(--purple);
+      padding:16px;
+      border-radius:12px;
+      text-align:center;
+      margin-top:14px;
+    }
+
+    .small {
+      font-size:14px;
+    }
+
+    @media (max-width:700px) {
+      .header h1 {
+        font-size:28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <header class="header">
+      <h1>Sequence Factory Challenge</h1>
+      <p>Repair the factory by solving sequence and rate of change problems.</p>
+    </header>
+
+    <section id="intro" class="card yellow">
+      <h2>Directions</h2>
+      <p>Welcome to the Sequence Factory! Each station checks a Unit 5 Week 3 skill.</p>
+      <p>Complete all 5 stations correctly to unlock your completion code.</p>
+      <p><strong>Goal:</strong> Finish the factory in about 5–10 minutes.</p>
+      <button onclick="startGame()">Start Factory</button>
+    </section>
+
+    <section id="status" class="card hidden">
+      <h2>Factory Stations</h2>
+      <div class="factory-line">
+        <div id="m0" class="machine">1. Difference</div>
+        <div id="m1" class="machine">2. Next Terms</div>
+        <div id="m2" class="machine">3. Explicit Rule</div>
+        <div id="m3" class="machine">4. Recursive Rule</div>
+        <div id="m4" class="machine">5. Rate of Change</div>
+      </div>
+    </section>
+
+    <section id="game" class="card hidden">
+      <span class="station-label" id="stationLabel">Station 1</span>
+      <h2 id="questionTitle"></h2>
+      <div id="questionContent"></div>
+
+      <button onclick="checkAnswer()">Submit Answer</button>
+
+      <div id="feedback" class="feedback"></div>
+    </section>
+
+    <section id="complete" class="card purple hidden">
+      <h2>Factory Complete!</h2>
+      <p>You repaired every machine in the Sequence Factory.</p>
+      <p>Write down this completion code:</p>
+      <div id="completionCode" class="code"></div>
+      <p class="small">Show this code if your teacher asks for proof of completion.</p>
+    </section>
+
+  </div>
+
+  <script>
+    let currentStation = 0;
+    let sequenceData = {};
+
+    function rand(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function generateArithmeticSequence() {
+      const first = rand(2, 12);
+      let difference = rand(-6, 6);
+
+      while (difference === 0) {
+        difference = rand(-6, 6);
+      }
+
+      const terms = [];
+      for (let i = 0; i < 6; i++) {
+        terms.push(first + difference * i);
+      }
+
+      return {
+        first,
+        difference,
+        terms
+      };
+    }
+
+    function formatSequence(terms, count = 5) {
+      return terms.slice(0, count).join(", ");
+    }
+
+    function normalize(text) {
+      return text
+        .replace(/[{}]/g, "")
+        .replace(/\s+/g, "")
+        .replace(/，/g, ",")
+        .toLowerCase();
+    }
+
+    function startGame() {
+      sequenceData = generateArithmeticSequence();
+      currentStation = 0;
+
+      document.getElementById("intro").classList.add("hidden");
+      document.getElementById("status").classList.remove("hidden");
+      document.getElementById("game").classList.remove("hidden");
+
+      loadStation();
+    }
+
+    function loadStation() {
+      const title = document.getElementById("questionTitle");
+      const content = document.getElementById("questionContent");
+      const label = document.getElementById("stationLabel");
+      const feedback = document.getElementById("feedback");
+
+      label.textContent = "Station " + (currentStation + 1);
+      feedback.className = "feedback";
+      feedback.innerHTML = "";
+
+      const terms = sequenceData.terms;
+      const d = sequenceData.difference;
+      const a1 = sequenceData.first;
+
+      if (currentStation === 0) {
+        title.textContent = "Find the Common Difference";
+        content.innerHTML = `
+          <div class="problem-box">
+            <p>Look at the arithmetic sequence below.</p>
+            <div class="sequence">${formatSequence(terms, 5)}</div>
+            <p>What is the common difference?</p>
+            <input id="answer" placeholder="Type the common difference">
+          </div>
+        `;
+      }
+
+      if (currentStation === 1) {
+        title.textContent = "Find the Next Two Terms";
+        content.innerHTML = `
+          <div class="problem-box">
+            <p>Continue the arithmetic sequence.</p>
+            <div class="sequence">${formatSequence(terms, 4)}, ...</div>
+            <p>Type the next two terms, separated by a comma.</p>
+            <input id="answer" placeholder="Example: 18, 22">
+          </div>
+        `;
+      }
+
+      if (currentStation === 2) {
+        title.textContent = "Choose the Explicit Rule";
+        const correctRule = `a_n = ${a1} + ${d}(n - 1)`;
+        const wrongRule1 = `a_n = ${d} + ${a1}(n - 1)`;
+        const wrongRule2 = `a_n = ${a1} + ${d}n`;
+
+        content.innerHTML = `
+          <div class="problem-box">
+            <p>Sequence:</p>
+            <div class="sequence">${formatSequence(terms, 5)}, ...</div>
+            <p>Choose the explicit rule that matches this sequence.</p>
+            <select id="answer">
+              <option value="">Choose an answer</option>
+              <option value="correct">${correctRule}</option>
+              <option value="wrong1">${wrongRule1}</option>
+              <option value="wrong2">${wrongRule2}</option>
+            </select>
+          </div>
+        `;
+      }
+
+      if (currentStation === 3) {
+        title.textContent = "Choose the Recursive Rule";
+        const correctRule = `a₁ = ${a1}; aₙ = aₙ₋₁ ${d >= 0 ? "+ " + d : "- " + Math.abs(d)}`;
+        const wrongRule1 = `a₁ = ${d}; aₙ = aₙ₋₁ ${a1 >= 0 ? "+ " + a1 : "- " + Math.abs(a1)}`;
+        const wrongRule2 = `a₁ = ${a1}; aₙ = aₙ₋₁ ${d >= 0 ? "- " + d : "+ " + Math.abs(d)}`;
+
+        content.innerHTML = `
+          <div class="problem-box">
+            <p>Sequence:</p>
+            <div class="sequence">${formatSequence(terms, 5)}, ...</div>
+            <p>Choose the recursive rule that matches this sequence.</p>
+            <select id="answer">
+              <option value="">Choose an answer</option>
+              <option value="correct">${correctRule}</option>
+              <option value="wrong1">${wrongRule1}</option>
+              <option value="wrong2">${wrongRule2}</option>
+            </select>
+          </div>
+        `;
+      }
+
+      if (currentStation === 4) {
+        title.textContent = "Calculate Average Rate of Change";
+        const x1 = 1;
+        const y1 = terms[0];
+        const x2 = 5;
+        const y2 = terms[4];
+
+        content.innerHTML = `
+          <div class="problem-box">
+            <p>Use the table to find the average rate of change.</p>
+            <table>
+              <tbody>
+                <tr>
+                  <th>x</th>
+                  <th>y</th>
+                </tr>
+                <tr>
+                  <td>${x1}</td>
+                  <td>${y1}</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>${terms[1]}</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>${terms[2]}</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>${terms[3]}</td>
+                </tr>
+                <tr>
+                  <td>${x2}</td>
+                  <td>${y2}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p>What is the average rate of change from x = ${x1} to x = ${x2}?</p>
+            <input id="answer" placeholder="Type the average rate of change">
+          </div>
+        `;
+      }
+    }
+
+    function checkAnswer() {
+      const answerInput = document.getElementById("answer");
+      const student = answerInput.value.trim();
+      const feedback = document.getElementById("feedback");
+
+      if (!student) {
+        feedback.className = "feedback bad";
+        feedback.innerHTML = "Please enter or select an answer.";
+        return;
+      }
+
+      const terms = sequenceData.terms;
+      const d = sequenceData.difference;
+
+      let correctAnswer = "";
+
+      if (currentStation === 0) {
+        correctAnswer = d.toString();
+      }
+
+      if (currentStation === 1) {
+        correctAnswer = `${terms[4]},${terms[5]}`;
+      }
+
+      if (currentStation === 2) {
+        correctAnswer = "correct";
+      }
+
+      if (currentStation === 3) {
+        correctAnswer = "correct";
+      }
+
+      if (currentStation === 4) {
+        correctAnswer = d.toString();
+      }
+
+      let isCorrect = false;
+
+      if (currentStation === 1) {
+        isCorrect = normalize(student) === normalize(correctAnswer);
+      } else {
+        isCorrect = normalize(student) === normalize(correctAnswer);
+      }
+
+      if (isCorrect) {
+        feedback.className = "feedback good";
+        feedback.innerHTML = "Correct! This station is complete.";
+
+        document.getElementById("m" + currentStation).classList.add("done");
+
+        setTimeout(() => {
+          currentStation++;
+
+          if (currentStation >= 5) {
+            completeGame();
+          } else {
+            loadStation();
+          }
+        }, 900);
+
+      } else {
+        feedback.className = "feedback bad";
+        feedback.innerHTML = "Not quite. Check the pattern, common difference, or rate of change and try again.";
+      }
+    }
+
+    function completeGame() {
+      document.getElementById("game").classList.add("hidden");
+      document.getElementById("complete").classList.remove("hidden");
+
+      const randomCode = Math.floor(1000 + Math.random() * 9000);
+      const dCode = Math.abs(sequenceData.difference);
+
+      document.getElementById("completionCode").textContent =
+        `SEQUENCE-${dCode}-${randomCode}`;
+    }
+  </script>
+</body>
+</html>
